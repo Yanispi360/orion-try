@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ytmp4 — télécharger une vidéo en MP4</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8513f'/><path d='M16 7v12m0 0 5-5m-5 5-5-5M9 24h14' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 6v13m0 0 5.5-5.5M16 19l-5.5-5.5M8 25h16" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="brand-name">ytmp4</span>
+  </div>
+  <span class="badge">local · yt-dlp</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Télécharge une vidéo YouTube en <span class="accent">MP4</span></h1>
+    <p class="sub">Colle un lien, choisis la qualité, récupère le fichier. Tout se passe sur ta machine.</p>
+
+    <form id="form" class="searchbar" autocomplete="off">
+      <input id="url" type="url" inputmode="url" spellcheck="false"
+             placeholder="https://www.youtube.com/watch?v=…" aria-label="Lien de la vidéo" required>
+      <button id="analyze" type="submit" class="btn btn-primary">
+        <span class="btn-label">Analyser</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </form>
+
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="card" class="card" hidden>
+    <div class="card-head">
+      <div class="thumb-wrap">
+        <img id="thumb" alt="" loading="lazy">
+        <span id="duration" class="duration"></span>
+      </div>
+      <div class="meta">
+        <h2 id="title"></h2>
+        <p id="uploader" class="muted"></p>
+        <p id="views" class="muted small"></p>
+      </div>
+    </div>
+
+    <div class="options">
+      <div class="opt-group">
+        <span class="opt-label">Format</span>
+        <div id="kinds" class="chips" role="group" aria-label="Format"></div>
+      </div>
+      <div class="opt-group" id="quality-group">
+        <span class="opt-label">Qualité</span>
+        <div id="qualities" class="chips" role="group" aria-label="Qualité"></div>
+      </div>
+    </div>
+
+    <button id="start" type="button" class="btn btn-primary btn-block">Télécharger</button>
+  </section>
+
+  <section id="jobs" class="jobs" aria-live="polite"></section>
+
+  <footer class="foot">
+    <p>Interface locale pour <strong>yt-dlp</strong>. À utiliser pour tes propres vidéos ou des contenus que tu as le droit de télécharger — le téléchargement de vidéos tierces est contraire aux conditions d’utilisation de YouTube.</p>
+  </footer>
+</main>
+
+<template id="job-tpl">
+  <article class="job">
+    <div class="job-top">
+      <p class="job-title"></p>
+      <button class="icon-btn job-close" type="button" aria-label="Retirer">&times;</button>
+    </div>
+    <div class="bar"><div class="bar-fill"></div></div>
+    <div class="job-bottom">
+      <span class="job-stage"></span>
+      <span class="job-stats"></span>
+    </div>
+    <a class="btn btn-ghost job-save" hidden download>Enregistrer le fichier</a>
+    <p class="job-error error" hidden></p>
+  </article>
+</template>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
